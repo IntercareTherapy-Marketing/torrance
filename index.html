@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABA Therapy in Torrance — Design Preview · Intercare Therapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root {
+    --navy: #291a6b;
+    --navy-deep: #1a1147;
+    --navy-light: #c9c2eb;
+    --teal: #26cca0;
+    --teal-deep: #1faa86;
+    --faint-teal: #e4f7f0;
+    --cream: #fcf9f7;
+    --cream-2: #f7f3ec;
+    --ink: #1a1330;
+    --mute: #6b6685;
+    --hair: #e6e2da;
+    --white: #ffffff;
+    --faint-navy: #f3f0fa;
+    --serif: 'Lora', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --shadow-card: 0 4px 18px rgba(41, 26, 107, 0.06);
+    --shadow-card-lg: 0 12px 36px rgba(41, 26, 107, 0.10);
+    --shadow-btn: 0 6px 18px rgba(38, 204, 160, 0.35);
+    --radius-card: 20px;
+    --radius-btn: 999px;
+    --content-w: 1248px;
+    --pad-x: 96px;
+  }
+  @media (max-width: 1024px) {
+    :root { --pad-x: 48px; }
+  }
+  @media (max-width: 640px) {
+    :root { --pad-x: 24px; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { color: var(--teal-deep); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3, h4 { font-family: var(--serif); color: var(--navy); margin: 0; font-weight: 700; letter-spacing: -0.4px; }
+  h1 { font-size: 64px; line-height: 1.05; letter-spacing: -1px; }
+  h2 { font-size: 44px; line-height: 1.12; letter-spacing: -0.5px; }
+  h3 { font-size: 22px; line-height: 1.2; letter-spacing: -0.3px; }
+  p { margin: 0; }
+
+  .container { max-width: var(--content-w); margin: 0 auto; padding: 0 var(--pad-x); }
+  .section { padding: 112px 0; }
+  .section--tight { padding: 80px 0; }
+  .eyebrow {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    color: var(--teal-deep); text-transform: uppercase; letter-spacing: 1.8px;
+  }
+  .lede { font-size: 18px; color: var(--mute); line-height: 1.55; }
+  .body-lg { font-size: 17px; color: var(--ink); line-height: 1.75; }
+  .meta { font-size: 13px; color: var(--mute); }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: var(--radius-btn);
+    font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0.3px;
+    border: 0; cursor: pointer; transition: all .15s ease;
+    text-decoration: none;
+  }
+  .btn--primary { background: var(--teal); color: #fff; box-shadow: var(--shadow-btn); }
+  .btn--primary:hover { background: var(--teal-deep); transform: translateY(-1px); text-decoration: none; }
+  .btn--navy { background: var(--navy); color: #fff; }
+  .btn--navy:hover { background: var(--navy-deep); transform: translateY(-1px); text-decoration: none; }
+  .btn--ghost-navy { background: transparent; color: var(--navy); border: 1px solid var(--hair); }
+  .btn--ghost-navy:hover { background: rgba(41, 26, 107, 0.05); text-decoration: none; }
+  .btn--ghost-white { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+  .btn--ghost-white:hover { background: rgba(255,255,255,0.08); text-decoration: none; }
+
+  /* ============ CHIPS / BADGES ============ */
+  .chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 18px; background: #fff; border: 1px solid var(--hair);
+    border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink);
+  }
+  .chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none; }
+  .badge {
+    display: inline-block; background: var(--teal); color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .badge--navy { background: var(--navy); color: #fff; }
+  .badge--soft { background: var(--faint-teal); color: var(--teal-deep); }
+
+  /* ============ UTILITY BAR ============ */
+  .util {
+    background: var(--navy-deep); color: #fff;
+    font-size: 12px; padding: 10px 0;
+  }
+  .util .container { display: flex; justify-content: space-between; align-items: center; }
+  .util a, .util span { color: rgba(255,255,255,0.85); }
+  .util .util-cta { color: var(--teal); font-weight: 700; }
+  .util .util-left { display: flex; gap: 24px; align-items: center; }
+  .util .util-right { display: flex; gap: 22px; align-items: center; }
+
+  /* ============ HEADER / NAV ============ */
+  .header {
+    background: #fff; padding: 18px 0;
+    position: sticky; top: 0; z-index: 50;
+    border-bottom: 1px solid var(--hair);
+  }
+  .header .container { display: flex; justify-content: space-between; align-items: center; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo svg { display: block; }
+  .logo-text {
+    font-family: var(--serif); font-weight: 700; font-size: 26px; color: var(--navy);
+    letter-spacing: -0.6px;
+  }
+  .logo-sub {
+    font-family: var(--sans); font-size: 10px; font-weight: 500; color: var(--navy);
+    text-transform: uppercase; letter-spacing: 2px;
+  }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a { color: var(--ink); font-size: 14px; font-weight: 500; }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ============ HERO ============ */
+  .hero { background: var(--cream); padding: 64px 0 96px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 560px; gap: 64px; align-items: center; }
+  @media (max-width: 1100px) { .hero-grid { grid-template-columns: 1fr; } }
+  .breadcrumb { display: flex; gap: 8px; font-size: 12px; color: var(--mute); margin-bottom: 24px; }
+  .breadcrumb b { color: var(--navy); font-weight: 500; }
+  .hero h1 { margin: 14px 0 22px; }
+  .hero .lede { max-width: 560px; margin-bottom: 32px; }
+  .trust-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+  .hero-ctas { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+  .hero-photo {
+    aspect-ratio: 5/4; border-radius: 22px;
+    background: linear-gradient(135deg, #f7f1fb 0%, #d9efe4 100%);
+    box-shadow: var(--shadow-card-lg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero-photo::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 30% 20%, rgba(38,204,160,0.15), transparent 50%),
+                      radial-gradient(circle at 80% 70%, rgba(41,26,107,0.10), transparent 50%);
+  }
+  .hero-photo > * { position: relative; }
+  .hero-photo .emoji { font-size: 42px; margin-bottom: 8px; }
+  .hero-photo .ph-label { font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 6px; }
+  .hero-photo .ph-title { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--navy); margin-bottom: 18px; max-width: 360px; line-height: 1.4; }
+  .hero-photo .ph-spec { font-size: 11px; color: var(--mute); line-height: 1.7; max-width: 460px; }
+  .hero-photo .ph-spec code { background: rgba(41,26,107,0.05); padding: 1px 6px; border-radius: 4px; font-size: 10.5px; }
+
+  /* ============ INTRO ============ */
+  .intro { background: #fff; }
+  .intro-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+  .intro h2 { margin: 20px 0 32px; }
+  .intro p + p { margin-top: 22px; }
+  .info-gain {
+    display: flex; gap: 16px; align-items: center; text-align: left;
+    background: var(--faint-navy); border-radius: 14px;
+    padding: 22px 26px; margin: 40px auto 24px; max-width: 720px;
+  }
+  .info-gain .bar { width: 4px; align-self: stretch; background: var(--teal); border-radius: 2px; flex: none; }
+  .info-gain .eyebrow { margin-bottom: 6px; display: block; }
+  .info-gain .ig-body { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+  .read-more { display: inline-block; margin-top: 18px; font-weight: 700; font-size: 15px; color: var(--teal-deep); }
+
+  /* ============ PROGRAMS ============ */
+  .programs { background: var(--cream); }
+  .programs-head { text-align: center; max-width: 820px; margin: 0 auto 56px; }
+  .programs-head h2 { margin: 16px 0 18px; }
+  .program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 1000px) { .program-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .program-grid { grid-template-columns: 1fr; } }
+  .program-card {
+    background: #fff; border: 1px solid var(--hair); border-radius: var(--radius-card);
+    padding: 28px; display: flex; flex-direction: column; gap: 14px;
+    box-shadow: var(--shadow-card); transition: all .2s ease;
+  }
+  .program-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-lg); }
+  .program-card .icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--faint-teal);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .program-card .ages { font-size: 10px; font-weight: 700; color: var(--teal-deep); letter-spacing: 1.6px; text-transform: uppercase; }
+  .program-card h3 { color: var(--navy); }
+  .program-card p { font-size: 14px; color: var(--mute); line-height: 1.65; }
+  .program-card .more { font-size: 13px; font-weight: 700; color: var(--teal-deep); margin-top: auto; }
+
+  .program-card--cta { background: var(--navy); color: #fff; border: 0; }
+  .program-card--cta h3 { color: #fff; }
+  .program-card--cta p { color: var(--navy-light); }
+
+  /* ============ CLINIC NAP ============ */
+  .clinic { background: var(--navy); color: #fff; }
+  .clinic .container { padding-top: 0; padding-bottom: 0; }
+  .clinic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  @media (max-width: 1000px) { .clinic-grid { grid-template-columns: 1fr; } }
+  .clinic h2 { color: #fff; margin: 14px 0 24px; }
+  .clinic .eyebrow { color: var(--teal); }
+  .nap-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 24px; margin-top: 24px;
+  }
+  .nap-row { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .nap-row:last-child { border-bottom: 0; }
+  .nap-row .label { width: 80px; font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1.4px; padding-top: 3px; flex: none; }
+  .nap-row .value { font-size: 15px; color: #fff; line-height: 1.55; }
+  .neighborhoods { margin-top: 28px; }
+  .neighborhoods .label { font-size: 10px; font-weight: 700; color: var(--teal); letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 12px; }
+  .neighborhoods .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .neighborhoods .pill {
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.92);
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+  }
+  .map-placeholder {
+    aspect-ratio: 4/3; border-radius: 18px;
+    background: linear-gradient(135deg, #2d2079 0%, #1a1147 100%);
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.9); text-align: center; padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .map-placeholder > * { position: relative; }
+  .map-placeholder .pin { font-size: 36px; margin-bottom: 10px; }
+  .map-placeholder .pl-title { font-family: var(--serif); font-style: italic; font-size: 17px; color: #fff; margin-bottom: 8px; }
+  .map-placeholder .pl-meta { font-size: 12px; color: var(--navy-light); line-height: 1.55; }
+
+  /* ============ INSURANCE ============ */
+  .insurance { background: #fff; }
+  .insurance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  @media (max-width: 1000px) { .insurance-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .insurance h2 { margin: 16px 0 22px; max-width: 460px; }
+  .insurance .lede { margin-bottom: 24px; max-width: 480px; }
+  .insurance p { font-size: 15px; color: var(--mute); line-height: 1.7; }
+  .carrier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .carrier {
+    background: var(--cream); border: 1px solid var(--hair);
+    padding: 16px 18px; border-radius: 12px;
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .carrier::before { content: '✓'; color: var(--teal-deep); font-weight: 700; }
+
+  /* ============ SCHOOLS ============ */
+  .schools { background: var(--cream); }
+  .schools-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  @media (max-width: 1000px) { .schools-grid { grid-template-columns: 1fr; } }
+  .schools h2 { margin: 16px 0 22px; max-width: 460px; }
+  .schools p { font-size: 16px; color: var(--ink); line-height: 1.75; max-width: 540px; }
+  .lausd-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff; padding: 36px; border-radius: 20px;
+    box-shadow: var(--shadow-card-lg);
+  }
+  .lausd-card .badge { background: var(--teal); margin-bottom: 16px; }
+  .lausd-card h3 { color: #fff; font-size: 26px; margin-bottom: 14px; }
+  .lausd-card p { color: var(--navy-light); font-size: 14px; line-height: 1.7; max-width: none; }
+  .lausd-card .check-list { margin-top: 18px; padding: 0; list-style: none; }
+  .lausd-card .check-list li {
+    font-size: 13px; color: #fff; padding: 6px 0 6px 26px;
+    position: relative;
+  }
+  .lausd-card .check-list li::before {
+    content: '✓'; position: absolute; left: 0; color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* ============ 90 DAYS TIMELINE ============ */
+  .timeline { background: #fff; }
+  .timeline-head { text-align: center; max-width: 820px; margin: 0 auto 56px; }
+  .timeline-head h2 { margin: 16px 0 18px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    background: var(--cream); border-radius: 18px; padding: 28px;
+    border: 1px solid var(--hair); position: relative;
+  }
+  .step .num {
+    font-family: var(--serif); font-weight: 700; font-size: 44px;
+    color: var(--teal); line-height: 1; margin-bottom: 12px;
+  }
+  .step .when { font-size: 11px; font-weight: 700; color: var(--mute); letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 8px; }
+  .step h3 { font-size: 18px; margin-bottom: 10px; }
+  .step p { font-size: 13.5px; color: var(--mute); line-height: 1.65; }
+
+  /* ============ FAQ ============ */
+  .faq { background: var(--cream); }
+  .faq-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+  .faq-head h2 { margin: 16px 0 8px; }
+  .faq-list { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .faq-item {
+    background: #fff; border: 1px solid var(--hair); border-radius: 16px;
+    padding: 28px 32px; box-shadow: var(--shadow-card);
+  }
+  .faq-item summary {
+    list-style: none; cursor: pointer;
+    font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+'; font-family: var(--sans); font-size: 24px; font-weight: 400;
+    color: var(--teal); line-height: 1; flex: none;
+  }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item .answer {
+    margin-top: 14px; font-size: 15px; color: var(--mute); line-height: 1.7;
+  }
+
+  /* ============ CLOSING CTA ============ */
+  .close-cta { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%); color: #fff; text-align: center; }
+  .close-cta h2 { color: #fff; margin: 14px 0 16px; }
+  .close-cta .lede { color: var(--navy-light); margin: 0 auto 32px; max-width: 620px; }
+  .close-cta .ctas { display: inline-flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .close-cta .eyebrow { color: var(--teal); }
+
+  /* ============ REVIEWER BYLINE ============ */
+  .reviewer-section { background: var(--cream); padding: 64px 0; }
+  .reviewer-card {
+    max-width: 760px; margin: 0 auto;
+    background: #fff; border: 1px solid var(--hair); border-radius: 18px;
+    padding: 28px 32px; display: flex; gap: 20px; align-items: center;
+    box-shadow: var(--shadow-card);
+  }
+  .reviewer-avatar {
+    width: 64px; height: 64px; border-radius: 50%; flex: none;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 100%);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-weight: 700; font-size: 22px;
+  }
+  .reviewer-card .r-eyebrow { font-size: 10px; font-weight: 700; color: var(--teal-deep); letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 6px; }
+  .reviewer-card .r-name { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--navy); margin-bottom: 4px; }
+  .reviewer-card .r-name .cert { color: var(--mute); font-weight: 500; font-style: italic; font-size: 14px; }
+  .reviewer-card .r-meta { font-size: 13px; color: var(--mute); line-height: 1.55; }
+  .reviewer-card .r-meta a { color: var(--teal-deep); font-weight: 600; }
+
+  /* ============ FOOTER ============ */
+  .footer { background: var(--navy-deep); color: rgba(255,255,255,0.7); padding: 72px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer .logo-text { color: #fff; }
+  .footer .logo-sub { color: rgba(255,255,255,0.7); }
+  .footer h4 {
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    color: var(--teal); letter-spacing: 1.6px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer ul { list-style: none; padding: 0; margin: 0; }
+  .footer li { padding: 5px 0; }
+  .footer a { color: rgba(255,255,255,0.7); font-size: 14px; }
+  .footer a:hover { color: #fff; }
+  .footer .tagline { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; margin: 16px 0 0; max-width: 280px; }
+  .footer-bottom {
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: 12px; color: rgba(255,255,255,0.55);
+  }
+  .footer-bottom .legal-links { display: flex; gap: 24px; }
+
+  /* ============ DESIGN SYSTEM REFERENCE ============ */
+  .ds-ref {
+    background: #fff; border-top: 4px solid var(--teal);
+  }
+  .ds-ref h2 { font-size: 28px; margin-bottom: 8px; }
+  .ds-ref .ds-sub { font-size: 14px; color: var(--mute); margin-bottom: 40px; }
+  .ds-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 48px; }
+  @media (max-width: 900px) { .ds-grid { grid-template-columns: repeat(2, 1fr); } }
+  .swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--hair); }
+  .swatch .color { height: 96px; }
+  .swatch .info { padding: 14px; }
+  .swatch .name { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .swatch .hex { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--mute); }
+  .swatch .role { font-size: 11px; color: var(--mute); margin-top: 4px; }
+
+  .type-row { display: flex; align-items: baseline; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row .label { width: 130px; flex: none; font-size: 11px; font-weight: 700; color: var(--mute); letter-spacing: 1.2px; text-transform: uppercase; }
+  .type-row .sample { flex: 1; }
+  .type-row .meta { font-size: 11px; color: var(--mute); font-family: ui-monospace, monospace; flex: none; width: 240px; text-align: right; }
+
+  .component-row { display: flex; gap: 12px; flex-wrap: wrap; padding: 24px 0; border-bottom: 1px solid var(--hair); align-items: center; }
+  .component-row:last-child { border-bottom: 0; }
+  .component-row .label { width: 130px; flex: none; font-size: 11px; font-weight: 700; color: var(--mute); letter-spacing: 1.2px; text-transform: uppercase; }
+  .component-row .stage { flex: 1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 20px; background: var(--cream); border-radius: 12px; }
+  .component-row .stage--navy { background: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="util">
+  <div class="container">
+    <div class="util-left">
+      <span>📞 &nbsp;(888) 428-3223</span>
+      <span>Mon–Fri 8AM–7PM &nbsp;·&nbsp; Sat 8AM–1PM</span>
+    </div>
+    <div class="util-right">
+      <a href="#">Refer a Patient</a>
+      <a href="#">Careers</a>
+      <a href="#" class="util-cta">Get Started →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="header">
+  <div class="container">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 60 78" width="38" height="50" aria-hidden="true">
+        <circle cx="30" cy="11" r="8.5" fill="none" stroke="#26cca0" stroke-width="4"/>
+        <rect x="10" y="26" width="40" height="20" rx="10" fill="none" stroke="#26cca0" stroke-width="4"/>
+        <rect x="22" y="40" width="16" height="32" rx="7" fill="none" stroke="#26cca0" stroke-width="4"/>
+      </svg>
+      <div>
+        <div class="logo-text">intercare</div>
+        <div class="logo-sub">therapy</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#">About Us</a>
+      <a href="#">What We Do</a>
+      <a href="#">How We Work</a>
+      <a href="#">Locations</a>
+      <a href="#">Resources</a>
+      <a href="#">Careers</a>
+    </nav>
+    <a href="#" class="btn btn--primary">Book a Torrance Intake</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <span>Home</span><span>›</span>
+      <span>Locations</span><span>›</span>
+      <span>Torrance</span><span>›</span>
+      <b>ABA Therapy in Torrance</b>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">Torrance · South Bay</div>
+        <h1>ABA Therapy in<br>Torrance, CA</h1>
+        <p class="lede">In-center and in-home applied behavior analysis for children and teens across the South Bay. BCBA-led. Family-founded in 1979.</p>
+        <div class="trust-strip">
+          <span class="chip">In-network with most major insurers</span>
+          <span class="chip">BCBA-supervised care</span>
+          <span class="chip">Serving the South Bay since the 1990s</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn--primary">Book a Torrance Intake &nbsp;→</a>
+          <a href="#" class="btn btn--ghost-navy">Call (888) 428-3223</a>
+        </div>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Hero image placeholder">
+        <div class="emoji">📷</div>
+        <div class="ph-label">Hero Image</div>
+        <div class="ph-title">Therapy room interior — Hamilton Avenue clinic</div>
+        <div class="ph-spec">
+          User uploading<br>
+          Filename: <code>aba-therapy-torrance-clinic-therapy-room.jpg</code><br>
+          Alt: "Therapy room at Intercare Therapy's Torrance ABA clinic on Hamilton Avenue, where BCBA-supervised sessions serve South Bay families"
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="section intro">
+  <div class="container">
+    <div class="intro-inner">
+      <div class="eyebrow">Our Approach</div>
+      <h2>What ABA Therapy Looks Like at Our Torrance Center</h2>
+      <p class="body-lg">At our Torrance clinic, ABA therapy means one-on-one sessions with a Registered Behavior Technician working under the daily supervision of a Board Certified Behavior Analyst (BCBA). Every program is built around your child's individual goals — communication, daily living skills, social interaction, emotional regulation, school readiness — and progress is tracked session by session with real data, not impressions.</p>
+      <p class="body-lg">Intercare Therapy isn't new to this work. The practice was founded by Naomi Heller in 1979 as a speech pathology clinic, then transitioned to applied behavior analysis in 1990 when the evidence base for autism intervention solidified. That's more than three decades of ABA experience under one continuously family-owned organization — longer than most of the names you'll see when you search for ABA therapy in Torrance.</p>
+      <div class="info-gain">
+        <div class="bar"></div>
+        <div>
+          <div class="eyebrow">Since 1979 — Defensible E-E-A-T Moat</div>
+          <div class="ig-body">Intercare predates every other ABA name in the Torrance SERP (ALP 2008, ACES 2008, LeafWing ~2008).</div>
+        </div>
+      </div>
+      <a href="#" class="read-more">Learn what ABA therapy is &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="section programs">
+  <div class="container">
+    <div class="programs-head">
+      <div class="eyebrow">Programs</div>
+      <h2>ABA Programs Available at Our Torrance Location</h2>
+      <p class="lede">Four programs run out of the Hamilton Avenue center, plus diagnostic evaluations. Most families combine two or more.</p>
+    </div>
+    <div class="program-grid">
+      <article class="program-card">
+        <div class="icon">🌱</div>
+        <div class="ages">Ages 0–6</div>
+        <h3>Intercare Early</h3>
+        <p>Focused, foundation-building therapy for our youngest learners. Goals center on communication, joint attention, play skills, and early learning behaviors.</p>
+        <a href="#" class="more">Learn more &nbsp;→</a>
+      </article>
+      <article class="program-card">
+        <div class="icon">🌿</div>
+        <div class="ages">Ages 6–18</div>
+        <h3>Intercare Beyond</h3>
+        <p>For kids in elementary school through high school. Programs address emotional regulation, social skills, academic support, and daily living skills.</p>
+        <a href="#" class="more">Learn more &nbsp;→</a>
+      </article>
+      <article class="program-card">
+        <div class="icon">🏠</div>
+        <div class="ages">In your home</div>
+        <h3>In-Home ABA</h3>
+        <p>For families in Torrance and the South Bay who prefer therapy at home, or who need it before or after the school day. Caregiver training included.</p>
+        <a href="#" class="more">Learn more &nbsp;→</a>
+      </article>
+      <article class="program-card">
+        <div class="icon">🎒</div>
+        <div class="ages">School-based</div>
+        <h3>School Services</h3>
+        <p>Case-by-case classroom support and IEP coordination. Direct contract with LAUSD for school-based ABA services for eligible students.</p>
+        <a href="#" class="more">Learn more &nbsp;→</a>
+      </article>
+      <article class="program-card">
+        <div class="icon">🧩</div>
+        <div class="ages">Evaluations</div>
+        <h3>ADOS-2 Diagnostics</h3>
+        <p>Gold-standard autism evaluations for families seeking a diagnosis or a second opinion. Conducted by trained, ADOS-certified clinicians.</p>
+        <a href="#" class="more">Learn more &nbsp;→</a>
+      </article>
+      <article class="program-card program-card--cta">
+        <h3>Not sure where to start?</h3>
+        <p>A 20-minute intake call sorts it out. We listen, screen for fit, and verify benefits — no commitment.</p>
+        <a href="#" class="btn btn--primary" style="margin-top: auto; align-self: flex-start;">Book intake &nbsp;→</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLINIC NAP ============ -->
+<section class="section clinic">
+  <div class="container">
+    <div class="clinic-grid">
+      <div>
+        <div class="eyebrow">Our Torrance Clinic</div>
+        <h2>Visit us on Hamilton Avenue</h2>
+        <p class="lede" style="color: var(--navy-light);">Easy reach from the 110 and 405 freeways. Walk-in welcome for paperwork — clinical sessions by appointment.</p>
+        <div class="nap-card">
+          <div class="nap-row">
+            <div class="label">Address</div>
+            <div class="value">20101 Hamilton Avenue, Suite 100<br>Torrance, CA 90502</div>
+          </div>
+          <div class="nap-row">
+            <div class="label">Phone</div>
+            <div class="value">(888) 428-3223</div>
+          </div>
+          <div class="nap-row">
+            <div class="label">Hours</div>
+            <div class="value">Mon–Fri 8:00 AM – 7:00 PM<br>Sat 8:00 AM – 1:00 PM &nbsp;·&nbsp; Closed Sunday</div>
+          </div>
+        </div>
+        <div class="neighborhoods">
+          <div class="label">Neighborhoods served (in-home + commute)</div>
+          <div class="pill-list">
+            <span class="pill">Torrance</span>
+            <span class="pill">Carson</span>
+            <span class="pill">Lomita</span>
+            <span class="pill">Gardena</span>
+            <span class="pill">Harbor City</span>
+            <span class="pill">Wilmington</span>
+            <span class="pill">Redondo Beach</span>
+            <span class="pill">Hermosa Beach</span>
+            <span class="pill">Manhattan Beach</span>
+            <span class="pill">Palos Verdes Estates</span>
+            <span class="pill">Rancho Palos Verdes</span>
+            <span class="pill">Rolling Hills</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder" role="img" aria-label="Map placeholder">
+        <div class="pin">📍</div>
+        <div class="pl-title">Embedded Google Map</div>
+        <div class="pl-meta">20101 Hamilton Ave, Suite 100<br>Torrance, CA 90502<br><br>Alt text: "ABA therapy Torrance CA clinic location on Hamilton Avenue"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSURANCE ============ -->
+<section class="section insurance">
+  <div class="container">
+    <div class="insurance-grid">
+      <div>
+        <div class="eyebrow">Insurance & Funding</div>
+        <h2>Insurance for South Bay Families</h2>
+        <p class="lede">We're in-network with most major commercial and behavioral health plans serving the South Bay.</p>
+        <p>If your plan isn't listed, call us — we can usually verify coverage within 1–2 business days. California's behavioral health treatment mandate (SB 946) requires most state-regulated health plans to cover ABA therapy for children with autism, but specifics — copays, prior authorization rules, session limits — vary widely. Our intake team handles the verification and authorization paperwork directly.</p>
+        <a href="#" class="read-more" style="margin-top: 20px;">Understanding your ABA benefits &nbsp;→</a>
+      </div>
+      <div>
+        <div class="carrier-grid">
+          <div class="carrier">Anthem Blue Cross</div>
+          <div class="carrier">Blue Shield of California</div>
+          <div class="carrier">Beacon Health Options</div>
+          <div class="carrier">Catalight</div>
+          <div class="carrier">Molina Healthcare</div>
+          <div class="carrier">Optum</div>
+          <div class="carrier">Uprise Health</div>
+          <div class="carrier">Magellan Health</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHOOLS ============ -->
+<section class="section schools">
+  <div class="container">
+    <div class="schools-grid">
+      <div>
+        <div class="eyebrow">Schools</div>
+        <h2>Working With Torrance-Area Schools</h2>
+        <p>Most school collaboration is handled case-by-case. Our BCBAs can observe in the classroom, attend IEP meetings, and align home- and school-based goals when a family invites us in.</p>
+        <p style="margin-top: 16px;">If your child has an upcoming IEP, our <a href="#">IEP guide for parents</a> walks through what to ask for and what to expect.</p>
+      </div>
+      <div class="lausd-card">
+        <span class="badge">Direct Contract</span>
+        <h3>LAUSD Partnership</h3>
+        <p>Intercare contracts directly with the Los Angeles Unified School District to provide school-based ABA services for eligible students — simplifying coordination significantly for families on LAUSD campuses.</p>
+        <ul class="check-list">
+          <li>School-based ABA delivery on campus</li>
+          <li>IEP attendance and goal coordination</li>
+          <li>Direct billing — no parent reimbursement loops</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 90 DAYS TIMELINE ============ -->
+<section class="section timeline">
+  <div class="container">
+    <div class="timeline-head">
+      <div class="eyebrow">What to Expect</div>
+      <h2>Your First 90 Days at Intercare Torrance</h2>
+      <p class="lede">From first call to first session — here's the path.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <div class="when">Week 1</div>
+        <h3>Intake & Insurance</h3>
+        <p>A 20-minute conversation about your child, your goals, and your plan. We verify benefits and request authorization.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <div class="when">Weeks 2–3</div>
+        <h3>BCBA Assessment</h3>
+        <p>Your assigned BCBA conducts a Functional Behavior Assessment, observes your child, and meets with you to map priorities.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <div class="when">Week 4</div>
+        <h3>Treatment Plan</h3>
+        <p>You review the proposed goals, hours, and schedule. Nothing starts until you've signed off.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <div class="when">Weeks 4–12</div>
+        <h3>Therapy Begins</h3>
+        <p>Direct 1:1 sessions begin. Caregivers are trained in parallel. The BCBA reviews data every two weeks and adjusts the plan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq">
+  <div class="container">
+    <div class="faq-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How old does my child need to be to start ABA therapy in Torrance?</summary>
+        <p class="answer">We accept referrals from 18 months through age 18. Early intervention — typically before age six — has the strongest evidence base, but ABA is effective across childhood and adolescence.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How many hours of ABA per week does my child need?</summary>
+        <p class="answer">That depends on the BCBA's assessment. Comprehensive programs for young children often run 25–40 hours per week. Focused programs for older kids working on specific goals can run as few as 10–15 hours per week. The treatment plan you review in week four will spell this out.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is ABA therapy covered by insurance in California?</summary>
+        <p class="answer">For most children with an autism diagnosis, yes. California's SB 946 requires state-regulated commercial plans to cover behavioral health treatment for autism. Self-funded employer plans, Medicare, and Tricare have separate rules. Our intake team verifies coverage at no cost before therapy begins.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can my child get ABA at home and at school?</summary>
+        <p class="answer">Yes. Many of our Torrance families combine in-home ABA with classroom support, and we coordinate goals across both settings so the work stacks rather than duplicates.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I get started with ABA in Torrance?</summary>
+        <p class="answer"><a href="#">Book an intake online</a> or call (888) 428-3223. Most families have their first BCBA assessment scheduled within two weeks of the initial call.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="section close-cta">
+  <div class="container">
+    <div class="eyebrow">Get Started</div>
+    <h2>Start ABA Therapy in Torrance</h2>
+    <p class="lede">Family-founded in 1979. BCBA-led. Serving the South Bay since the 1990s.</p>
+    <div class="ctas">
+      <a href="#" class="btn btn--primary">Book a Torrance Intake &nbsp;→</a>
+      <a href="#" class="btn btn--ghost-white">Call (888) 428-3223</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWER BYLINE ============ -->
+<section class="reviewer-section">
+  <div class="container">
+    <div class="reviewer-card">
+      <div class="reviewer-avatar">KL</div>
+      <div>
+        <div class="r-eyebrow">Clinically Reviewed</div>
+        <div class="r-name"><a href="https://www.bacb.com/services/o.php?page=100155" target="_blank">Kristin Lundbohm, BCBA</a> <span class="cert">· BACB Cert #__-XX-XXXXX__</span></div>
+        <div class="r-meta">Board Certified Behavior Analyst on Intercare Therapy's clinical team. <a href="https://www.bacb.com/services/o.php?page=100155" target="_blank">Verify on the BACB Registry</a>. Last reviewed: May 26, 2026.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <svg viewBox="0 0 60 78" width="32" height="42" aria-hidden="true">
+            <circle cx="30" cy="11" r="8.5" fill="none" stroke="#26cca0" stroke-width="4"/>
+            <rect x="10" y="26" width="40" height="20" rx="10" fill="none" stroke="#26cca0" stroke-width="4"/>
+            <rect x="22" y="40" width="16" height="32" rx="7" fill="none" stroke="#26cca0" stroke-width="4"/>
+          </svg>
+          <div>
+            <div class="logo-text">intercare</div>
+            <div class="logo-sub">therapy</div>
+          </div>
+        </div>
+        <p class="tagline">Family-founded ABA therapy practice. Serving children and families across California, Colorado, and Massachusetts since 1979.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Intercare Early</a></li>
+          <li><a href="#">Intercare Beyond</a></li>
+          <li><a href="#">In-Home ABA</a></li>
+          <li><a href="#">School Services</a></li>
+          <li><a href="#">ADOS-2 Evaluations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Locations</h4>
+        <ul>
+          <li><a href="#">Torrance</a></li>
+          <li><a href="#">Van Nuys</a></li>
+          <li><a href="#">Wilshire</a></li>
+          <li><a href="#">Riverside</a></li>
+          <li><a href="#">View all 12 centers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:18884283223">(888) 428-3223</a></li>
+          <li><a href="mailto:info@intercaretherapy.com">info@intercaretherapy.com</a></li>
+          <li>501 Shatto Place<br>Los Angeles, CA 90020</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Intercare Therapy, Inc. — All rights reserved.</div>
+      <div class="legal-links">
+        <a href="#">HIPAA Notice</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Medical Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DESIGN SYSTEM REFERENCE ============ -->
+<section class="section ds-ref" id="design-system">
+  <div class="container">
+    <div class="eyebrow">Design System</div>
+    <h2>Brand Tokens Used on This Page</h2>
+    <p class="ds-sub">Sourced from the Intercare email signature CSS (definitive), cross-checked against the NPA Partner Flyer, Onesheet, A-Frame Sign, and Clinical Collective flyer. Heading font Lora substitutes for Georgia in this preview (Figma cloud lacks Georgia); use Georgia in Framer if available.</p>
+
+    <h3 style="font-size:18px; margin-bottom: 16px;">Colors</h3>
+    <div class="ds-grid">
+      <div class="swatch"><div class="color" style="background: var(--navy);"></div>
+        <div class="info"><div class="name">Navy</div><div class="hex">#291a6b</div><div class="role">Primary headings, primary brand mark, primary text on light bg</div></div>
+      </div>
+      <div class="swatch"><div class="color" style="background: var(--navy-deep);"></div>
+        <div class="info"><div class="name">Navy Deep</div><div class="hex">#1a1147</div><div class="role">Utility bar, footer, dark surface gradient stop</div></div>
+      </div>
+      <div class="swatch"><div class="color" style="background: var(--teal);"></div>
+        <div class="info"><div class="name">Teal</div><div class="hex">#26cca0</div><div class="role">Primary CTA, brand mark accent, badges, action dots</div></div>
+      </div>
+      <div class="swatch"><div class="color" style="background: var(--teal-deep);"></div>
+        <div class="info"><div class="name">Teal Deep</div><div class="hex">#1faa86</div><div class="role">Eyebrows, link text, hover state for primary CTA</div></div>
+      </div>
+      <div class="swatch"><div class="color" style="background: var(--cream); border: 1px solid var(--hair);"></div>
+        <div class="info"><div class="name">Cream</div><div class="hex">#fcf9f7</div><div class="role">Page background, alternating section background</div></div>
+      </div>
+      <div class="swatch"><div class="color" style="background: var(--ink);"></div>
+        <div class="info"><div class="name">Ink</div><div class="hex">#1a1330</div><div class="role">Body text on light surfaces</div></div>
+      </div>
+      <div class="swatch"><div class="color" style="background: var(--mute);"></div>
+        <div class="info"><div class="name">Mute</div><div class="hex">#6b6685</div><div class="role">Secondary text, captions, lede</div></div>
+      </div>
+      <div class="swatch"><div class="color" style="background: var(--hair); border: 1px solid var(--hair);"></div>
+        <div class="info"><div class="name">Hair</div><div class="hex">#e6e2da</div><div class="role">Card borders, divider lines, ghost button stroke</div></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; margin-bottom: 16px;">Typography</h3>
+    <div style="border: 1px solid var(--hair); border-radius: 14px; padding: 0 28px;">
+      <div class="type-row">
+        <div class="label">H1 Display</div>
+        <div class="sample" style="font-family: var(--serif); font-weight: 700; font-size: 56px; color: var(--navy); line-height: 1.05; letter-spacing: -1px;">ABA Therapy in Torrance</div>
+        <div class="meta">Lora Bold · 64px · -1px · 1.05</div>
+      </div>
+      <div class="type-row">
+        <div class="label">H2 Section</div>
+        <div class="sample" style="font-family: var(--serif); font-weight: 700; font-size: 36px; color: var(--navy); line-height: 1.12; letter-spacing: -0.5px;">What ABA looks like</div>
+        <div class="meta">Lora Bold · 44px · -0.5px · 1.12</div>
+      </div>
+      <div class="type-row">
+        <div class="label">H3 Card</div>
+        <div class="sample" style="font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--navy); letter-spacing: -0.3px;">Intercare Early</div>
+        <div class="meta">Lora Bold · 22px · -0.3px · 1.2</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Lede</div>
+        <div class="sample" style="font-family: var(--sans); font-weight: 400; font-size: 18px; color: var(--mute); line-height: 1.55;">In-center and in-home ABA across the South Bay.</div>
+        <div class="meta">Inter Regular · 18px · 1.55</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Body</div>
+        <div class="sample" style="font-family: var(--sans); font-weight: 400; font-size: 17px; color: var(--ink); line-height: 1.75;">At our Torrance clinic, ABA therapy means one-on-one sessions...</div>
+        <div class="meta">Inter Regular · 17px · 1.75</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Eyebrow</div>
+        <div class="sample" style="font-family: var(--sans); font-weight: 700; font-size: 11px; color: var(--teal-deep); letter-spacing: 1.8px; text-transform: uppercase;">Torrance · South Bay</div>
+        <div class="meta">Inter Bold · 11px · 1.8px · UPPER</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Caption / Meta</div>
+        <div class="sample" style="font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--mute);">BCBA Cert #__-XX-XXXXX__</div>
+        <div class="meta">Inter Regular · 13px · 1.55</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; margin: 48px 0 16px;">Components</h3>
+    <div style="border: 1px solid var(--hair); border-radius: 14px; padding: 0 28px;">
+      <div class="component-row">
+        <div class="label">Buttons</div>
+        <div class="stage">
+          <a class="btn btn--primary">Book intake &nbsp;→</a>
+          <a class="btn btn--navy">Secondary action</a>
+          <a class="btn btn--ghost-navy">Call (888) 428-3223</a>
+        </div>
+      </div>
+      <div class="component-row">
+        <div class="label">Inverse</div>
+        <div class="stage stage--navy">
+          <a class="btn btn--primary">Primary on navy</a>
+          <a class="btn btn--ghost-white">Ghost on navy</a>
+        </div>
+      </div>
+      <div class="component-row">
+        <div class="label">Chips</div>
+        <div class="stage">
+          <span class="chip">In-network</span>
+          <span class="chip">BCBA-supervised</span>
+          <span class="badge">New</span>
+          <span class="badge badge--navy">Featured</span>
+          <span class="badge badge--soft">School-based</span>
+        </div>
+      </div>
+      <div class="component-row">
+        <div class="label">Card</div>
+        <div class="stage" style="background: transparent; padding: 0;">
+          <article class="program-card" style="max-width: 280px;">
+            <div class="icon">🌱</div>
+            <div class="ages">Ages 0–6</div>
+            <h3>Intercare Early</h3>
+            <p style="font-size:13px;">Foundation-building therapy for our youngest learners.</p>
+            <a href="#" class="more">Learn more &nbsp;→</a>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; margin: 48px 0 16px;">Layout & Spacing</h3>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; font-size: 13px;">
+      <div style="background: var(--cream); border-radius: 10px; padding: 16px;"><b style="color: var(--navy);">Page width</b><br><span style="color: var(--mute);">1440px desktop · 1248px content · 96px padding</span></div>
+      <div style="background: var(--cream); border-radius: 10px; padding: 16px;"><b style="color: var(--navy);">Section padding</b><br><span style="color: var(--mute);">112px (large) · 80px (tight) · 64px (compact)</span></div>
+      <div style="background: var(--cream); border-radius: 10px; padding: 16px;"><b style="color: var(--navy);">Card radius</b><br><span style="color: var(--mute);">20px (cards) · 14px (info blocks) · 999px (buttons & chips)</span></div>
+      <div style="background: var(--cream); border-radius: 10px; padding: 16px;"><b style="color: var(--navy);">Shadows</b><br><span style="color: var(--mute);">Cards: 0 4px 18px rgba(navy, 0.06) · Buttons (teal): 0 6px 18px rgba(teal, 0.35)</span></div>
+    </div>
+
+    <div style="margin-top: 48px; padding: 24px 28px; background: var(--faint-navy); border-radius: 14px; border-left: 4px solid var(--teal);">
+      <div class="eyebrow" style="margin-bottom: 8px;">Implementation notes for Framer</div>
+      <p style="font-size: 14px; color: var(--navy); line-height: 1.7; margin: 0;">
+        <b>Heading font:</b> Use <b>Georgia</b> in Framer (system font, available out of the box). Lora is used in this preview as a substitute because the Figma cloud renderer doesn't ship Georgia. The two read very similarly at headline sizes.<br><br>
+        <b>Body font:</b> Inter (Framer default) or Arial/system-ui both work — the email signature uses system-ui, the PDFs use a clean sans, Inter is the safest match.<br><br>
+        <b>FAQ items:</b> Each Q&A is wrapped in <code>&lt;details&gt;</code> in this preview so they collapse — match this in Framer with an accordion component for the FAQPage schema to remain accurate.<br><br>
+        <b>Cert number placement:</b> The reviewer card shows <code>#__-XX-XXXXX__</code> as a placeholder. Replace with Kristin's real BACB cert number once pulled from the registry. Also goes into the Person schema's <code>identifier</code> property when the /team page deploys.
+      </p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
